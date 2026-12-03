@@ -62,10 +62,13 @@ jobs:
     permissions:
       contents: write
     steps:
+      # the builder action names the artifact after the bundle and the architecture; the file inside keeps its name
       - uses: actions/download-artifact@v4
         with:
-          name: razer-mouse-settings.flatpak
+          pattern: razer-mouse-settings*
+          merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
           files: razer-mouse-settings.flatpak
+          fail_on_unmatched_files: true
           generate_release_notes: true
