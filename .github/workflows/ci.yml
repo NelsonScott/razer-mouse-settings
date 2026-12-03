@@ -41,6 +41,10 @@ jobs:
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
       options: --privileged
+      # The image ships the SDK in a lower overlay layer; when Flathub has a newer SDK, updating it there fails with
+      # "Invalid cross-device link". A volume (Docker fills it from the image) puts it on a real filesystem.
+      volumes:
+        - /var/lib/flatpak
     steps:
       - uses: actions/checkout@v4
       - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
