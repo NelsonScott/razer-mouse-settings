@@ -1,0 +1,262 @@
+/* Razer Mouse Settings. Light is the base; .dark (set from AdwStyleManager)
+   takes the design's dark colours. Every text colour is at least 4.5:1 on what it sits on. */
+
+window.mouse {
+  --bg: #f7f4f1;
+  --fg: #2b2425;
+  --dim: #665d59;
+  --card: rgba(0, 0, 0, 0.04);
+  --card-edge: rgba(0, 0, 0, 0.08);
+  --card-hover: rgba(0, 0, 0, 0.07);
+  --sep: rgba(0, 0, 0, 0.1);
+  --on-bg: rgba(233, 138, 98, 0.16);
+  --on-edge: #e98a62;
+  --on-fg: #2b2425;
+  --lvl-fg: #3d3536;
+  --dash-edge: rgba(0, 0, 0, 0.3);
+  --pill-bg: rgba(0, 0, 0, 0.06);
+  --pill-hover: rgba(0, 0, 0, 0.1);
+  --seg-bg: rgba(0, 0, 0, 0.06);
+  --seg-on: #ffffff;
+  --seg-on-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+  --seg-fg: #4a4143;
+  --link: #a54b1e;
+  --err: #b3261e;
+  --dot-on: #3f9a4a;
+  --dot-off: #8a8486;
+  --dot-warn: #c98316;
+  --p1: #ffffff;
+  --p1-edge: rgba(0, 0, 0, 0.35);
+  --p2: #e0473b;
+  --p3: #3faa4c;
+  --p4: #3d82f0;
+  --p5: #22a9b5;
+
+  --window-bg-color: var(--bg);
+  --window-fg-color: var(--fg);
+  --view-bg-color: var(--bg);
+  --view-fg-color: var(--fg);
+  --headerbar-bg-color: var(--bg);
+  --headerbar-fg-color: var(--fg);
+  --headerbar-backdrop-color: var(--bg);
+  --dialog-bg-color: #fdfbf9;
+  --dialog-fg-color: var(--fg);
+  --popover-bg-color: #fdfbf9;
+  --popover-fg-color: var(--fg);
+  --accent-bg-color: #e98a62;
+  --accent-fg-color: #2b2425;
+  --accent-color: #a54b1e;
+
+  background-color: var(--bg);
+  color: var(--fg);
+  /* The design is set in Inter; Adwaita Sans is GNOME's Inter. */
+  font-family: "Adwaita Sans", "Inter", sans-serif;
+}
+
+window.mouse.dark {
+  --bg: #1f1a1b;
+  --fg: #f4f0ea;
+  --dim: #a39d98;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-edge: rgba(255, 255, 255, 0.07);
+  --card-hover: rgba(255, 255, 255, 0.09);
+  --sep: rgba(255, 255, 255, 0.1);
+  --on-bg: rgba(233, 138, 98, 0.2);
+  --on-edge: #e98a62;
+  --on-fg: #ffffff;
+  --lvl-fg: #dcd6cf;
+  --dash-edge: rgba(255, 255, 255, 0.28);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-hover: rgba(255, 255, 255, 0.12);
+  --seg-bg: rgba(255, 255, 255, 0.07);
+  --seg-on: rgba(255, 255, 255, 0.16);
+  --seg-on-shadow: none;
+  --seg-fg: #cfc9c2;
+  --link: #f0936c;
+  --err: #ff9b8c;
+  --dot-on: #8fbf8a;
+  --dot-off: #8a8486;
+  --dot-warn: #e5b45f;
+  --p1: #ffffff;
+  --p1-edge: transparent;
+  --p2: #f0655a;
+  --p3: #6fcf7a;
+  --p4: #6aa5ff;
+  --p5: #5fd6e0;
+
+  --dialog-bg-color: #2a2425;
+  --popover-bg-color: #2a2425;
+  --accent-fg-color: #1f1a1b;
+  --accent-color: #f0936c;
+}
+
+window.mouse headerbar {
+  min-height: 50px;
+  box-shadow: none;
+}
+window.mouse headerbar .title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mouse .name { font-size: 16px; font-weight: 600; }
+.mouse .section { font-size: 16px; font-weight: 600; }
+.mouse .item { font-size: 15px; font-weight: 600; }
+.mouse .count { font-size: 14px; font-weight: 600; }
+.mouse .sub { font-size: 13px; color: var(--dim); }
+.mouse .help { font-size: 13px; color: var(--dim); }
+.mouse .err { font-size: 13px; color: var(--err); }
+.mouse .big {
+  font-size: 40px;
+  font-weight: 300;
+  font-feature-settings: "tnum";
+}
+
+.mouse .dot { min-width: 9px; min-height: 9px; border-radius: 5px; background-color: var(--dot-off); }
+.mouse .dot.on { background-color: var(--dot-on); }
+.mouse .dot.warn { background-color: var(--dot-warn); }
+
+.mouse separator.sep {
+  min-height: 1px;
+  margin: 0;
+  background-color: var(--sep);
+}
+
+.mouse .status-card {
+  padding: 30px 20px;
+  border-radius: 16px;
+  background-color: var(--card);
+  border: 1px solid var(--card-edge);
+}
+.mouse .status-card .title { font-size: 16px; font-weight: 600; }
+.mouse .status-card .body { font-size: 13px; color: var(--dim); }
+
+/* Our buttons: no stock gradients, shadows or minimum sizes. */
+.mouse button.big-btn,
+.mouse button.chip-main,
+.mouse button.chip-x,
+.mouse button.add,
+.mouse button.pill,
+.mouse button.more,
+.mouse button.seg {
+  background-image: none;
+  background-color: transparent;
+  box-shadow: none;
+  min-height: 0;
+  min-width: 0;
+  font-weight: 400;
+}
+
+/* The big DPI figure; click to type. */
+.mouse button.big-btn { padding: 0 4px; margin: 0 -4px; border-radius: 8px; }
+.mouse button.big-btn:hover { background-color: var(--card-hover); }
+.mouse entry.big-entry {
+  min-height: 0;
+  min-width: 0;
+  padding: 0 4px;
+  margin: 0 -4px;
+  border-radius: 8px;
+  background-color: var(--card-hover);
+  font-size: 40px;
+  font-weight: 300;
+  font-feature-settings: "tnum";
+}
+.mouse entry.big-entry.error { color: var(--err); }
+
+/* Saved speeds. */
+.mouse .saved-chip {
+  border-radius: 12px;
+  background-color: var(--card);
+  border: 1px solid var(--card-edge);
+}
+.mouse .saved-chip:hover { background-color: var(--card-hover); }
+.mouse .saved-chip.on {
+  background-color: var(--on-bg);
+  border-color: var(--on-edge);
+}
+.mouse button.chip-main {
+  padding: 9px 5px 9px 13px;
+  border-radius: 11px 0 0 11px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lvl-fg);
+  font-feature-settings: "tnum";
+}
+.mouse .saved-chip.on button.chip-main { color: var(--on-fg); }
+.mouse .saved-chip.single button.chip-main { padding-right: 13px; border-radius: 11px; }
+.mouse button.chip-x {
+  padding: 9px 10px 9px 4px;
+  border-radius: 0 11px 11px 0;
+  font-size: 14px;
+  color: var(--dim);
+}
+.mouse button.chip-x:hover { color: var(--fg); }
+.mouse button.add {
+  padding: 9px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--dash-edge);
+  font-size: 14px;
+  color: var(--seg-fg);
+}
+.mouse button.add:hover { background-color: var(--card-hover); }
+
+/* Save, Restore. */
+.mouse button.pill {
+  padding: 7px 14px;
+  border-radius: 11px;
+  background-color: var(--pill-bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--link);
+}
+.mouse button.pill:hover { background-color: var(--pill-hover); }
+
+.mouse button.more { padding: 0; border-radius: 6px; color: var(--seg-fg); }
+.mouse button.more .more-title { font-size: 14px; font-weight: 600; color: var(--seg-fg); }
+.mouse button.more image { -gtk-icon-size: 14px; color: var(--seg-fg); }
+
+.mouse .pdot { min-width: 10px; min-height: 10px; border-radius: 5px; }
+.mouse .pdot.p1 { background-color: var(--p1); box-shadow: inset 0 0 0 1px var(--p1-edge); }
+.mouse .pdot.p2 { background-color: var(--p2); }
+.mouse .pdot.p3 { background-color: var(--p3); }
+.mouse .pdot.p4 { background-color: var(--p4); }
+.mouse .pdot.p5 { background-color: var(--p5); }
+
+.mouse .segmented {
+  padding: 3px;
+  border-radius: 12px;
+  background-color: var(--seg-bg);
+}
+.mouse button.seg {
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--seg-fg);
+}
+.mouse button.seg:hover { background-color: var(--card-hover); }
+.mouse button.seg.on {
+  background-color: var(--seg-on);
+  box-shadow: var(--seg-on-shadow);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.mouse scale { padding: 7px 0; }
+.mouse scale trough { background-color: var(--seg-bg); }
+
+/* Not tested yet / profile unknown. */
+.mouse .notice {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--card);
+  border: 1px solid var(--dot-warn);
+}
+
+/* The udev command on the no-access card. */
+.mouse .cmd {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--pill-bg);
+  font-family: monospace;
+  font-size: 12px;
+}

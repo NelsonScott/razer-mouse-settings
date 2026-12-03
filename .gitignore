@@ -1,0 +1,16 @@
+/target
+/.flatpak-builder
+/build
+/build-dir
+/repo
+*.log
+/state
+/CLAUDE.local.md
+/packaging/flatpak/.*.host-settings.json
+/packaging/rpm/out
+.env
+.env.*
+*.local
+*.swp
+.vscode/
+.idea/

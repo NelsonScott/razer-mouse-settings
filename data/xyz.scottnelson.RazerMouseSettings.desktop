@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Razer Mouse Settings
+GenericName=Mouse Settings
+Comment=Unofficial settings app for Razer mice on Linux: speed (DPI), saved speeds and report rate, stored in the mouse.
+Exec=razer-mouse-settings
+Icon=xyz.scottnelson.RazerMouseSettings
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+Keywords=mouse;razer;dpi;pointer;speed;
+StartupNotify=true
+DBusActivatable=false

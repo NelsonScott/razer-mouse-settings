@@ -1,0 +1,17 @@
+# Razer mice: lets the logged-in user open the hidraw node of USB interface 0,
+# which carries the mouse's settings reports, so the app runs without root and
+# without a kernel driver. Interfaces 1 and 2 (keyboard-like extra buttons) are
+# left alone. One line per tested model.
+#
+# 70- because uaccess tags must be set before 73-seat-late.rules. The ID_*
+# properties come from systemd's usb_id builtin (already imported by
+# 60-persistent-hidraw.rules; it runs once). ATTRS{idVendor} and
+# ATTRS{bInterfaceNumber} cannot be combined in one rule: they live on
+# different parent devices.
+#
+# Install by hand (the RPM does this for you):
+#   sudo install -m 644 70-razer-mouse.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw --action=add
+
+# Razer Basilisk V2 (1532:0085)
+SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", IMPORT{builtin}="usb_id", ENV{ID_VENDOR_ID}=="1532", ENV{ID_MODEL_ID}=="0085", ENV{ID_USB_INTERFACE_NUM}=="00", TAG+="uaccess"

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>xyz.scottnelson.RazerMouseSettings</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT AND (LGPL-3.0-only OR CC-BY-SA-3.0)</project_license>
+  <name>Razer Mouse Settings</name>
+  <summary>Unofficial settings app for Razer mice on Linux</summary>
+  <developer id="xyz.scottnelson">
+    <name>Scott Nelson</name>
+  </developer>
+  <description>
+    <p>
+      Unofficial settings app for Razer mice on Linux: speed (DPI), saved
+      speeds and report rate, stored in the mouse.
+    </p>
+    <p>
+      A small window for the speeds saved inside a Razer mouse. One slider sets
+      the speed (DPI); the speeds the buttons behind the wheel switch between
+      show as chips you can switch to, add (one to five) and remove. Under More
+      are the report rate, the profile in use and the factory speeds.
+    </p>
+    <p>
+      Everything is saved inside the mouse, so it stays the same on any
+      computer. No driver, no daemon and no account: the app talks to the mouse
+      directly and needs a udev rule (shipped with the app) to open it.
+    </p>
+    <p>
+      Tested on the Razer Basilisk V2 only: changing a speed, removing saved
+      speeds down to four, and switching the report rate. Other Razer mice are
+      shown read-only, with a report to copy for adding them.
+    </p>
+    <p>
+      Not affiliated with or endorsed by Razer Inc. Razer and Basilisk are
+      trademarks of Razer Inc.
+    </p>
+  </description>
+  <launchable type="desktop-id">xyz.scottnelson.RazerMouseSettings.desktop</launchable>
+  <icon type="stock">xyz.scottnelson.RazerMouseSettings</icon>
+  <url type="homepage">https://github.com/NelsonScott/razer-mouse-settings</url>
+  <url type="bugtracker">https://github.com/NelsonScott/razer-mouse-settings/issues</url>
+  <url type="vcs-browser">https://github.com/NelsonScott/razer-mouse-settings</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Saved speeds and the speed slider</caption>
+      <image>https://raw.githubusercontent.com/NelsonScott/razer-mouse-settings/main/data/screenshots/main-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Report rate, profile and factory speeds under More</caption>
+      <image>https://raw.githubusercontent.com/NelsonScott/razer-mouse-settings/main/data/screenshots/more-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Another Razer model, shown read-only</caption>
+      <image>https://raw.githubusercontent.com/NelsonScott/razer-mouse-settings/main/data/screenshots/untested-light.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+  </supports>
+  <categories>
+    <category>Settings</category>
+    <category>HardwareSettings</category>
+  </categories>
+  <keywords>
+    <keyword>mouse</keyword>
+    <keyword>razer</keyword>
+    <keyword>dpi</keyword>
+    <keyword>pointer</keyword>
+    <keyword>speed</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.0" date="2026-12-03">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
