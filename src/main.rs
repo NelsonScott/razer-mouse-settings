@@ -58,8 +58,9 @@ fn mock_profile(st: &mut FakeState) {
     pr.active = num("MOUSE_MOCK_ACTIVE").unwrap_or(n).clamp(1, n);
     pr.dpi = num("MOUSE_MOCK_DPI").unwrap_or(pr.levels[usize::from(pr.active) - 1]);
     let first = pr.clone();
-    for i in 1..num::<usize>("MOUSE_MOCK_PROFILES").unwrap_or(1).min(5) {
-        st.profiles[i] = Some(first.clone());
+    let count = num::<usize>("MOUSE_MOCK_PROFILES").unwrap_or(1).min(5);
+    for slot in st.profiles.iter_mut().take(count).skip(1) {
+        *slot = Some(first.clone());
     }
 }
 
