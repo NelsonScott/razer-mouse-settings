@@ -1,0 +1,13 @@
+{
+  "commit": "a388bb9+changes",
+  "date": "2026-12-24",
+  "runs": 5,
+  "window_ms": 272,
+  "state_ms": 248,
+  "startup_reports": 7,
+  "poll_reports": 1,
+  "real_mouse_wait_ms_per_report": 80,
+  "real_mouse_startup_wait_ms": 560,
+  "rss_mb": 248,
+  "binary_kb": 820
+}
