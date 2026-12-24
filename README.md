@@ -131,6 +131,7 @@ reads the mouse and refuses every write (the window says "Read-only mode").
 
 ```sh
 scripts/dev.sh build
+scripts/test.sh small|medium|heavy|all             # tests by cost (small: before every commit)
 scripts/dev.sh test                                # unit + fake-mouse tests
 scripts/dev.sh clippy --all-targets -- -D warnings
 scripts/dev.sh fmt --check
@@ -187,7 +188,7 @@ src/ui/            the window and its stylesheet
 tests/             fake-mouse and fake-sysfs tests
 data/              .desktop, icons, metainfo, udev rule, screenshots
 packaging/         flatpak/ and rpm/
-scripts/           dev.sh, install.sh, qa.sh, update-cargo-sources.sh
+scripts/           dev.sh, test.sh, qa.sh, perf.sh, install.sh, update-cargo-sources.sh
 .github/           CI (fmt, clippy, tests on Fedora; Flatpak bundle; release on tags), issue template
 ```
 

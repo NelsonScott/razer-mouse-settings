@@ -51,6 +51,8 @@ Rust + GTK4 + libadwaita, hidraw feature reports, no driver or daemon.
 ## Commands
 
 ```sh
+scripts/test.sh small|medium|heavy|all               # tests by cost, see Testing
+scripts/perf.sh                                      # speed numbers, see Testing
 scripts/dev.sh test                                  # unit + tests/*.rs
 scripts/dev.sh clippy --all-targets -- -D warnings && scripts/dev.sh fmt --check
 MOUSE_MOCK=1 scripts/dev.sh run                      # fake mouse + in-memory gsettings
@@ -123,6 +125,28 @@ stages, Restore factory speeds, more than one profile. The readback check
    when content moves. The last block takes the README screenshots; copy
    `screenshot-*.png` to `data/screenshots/` by hand.
 3. One real, read-only run (`MOUSE_READONLY=1`) of the installed Flatpak.
+
+## Testing
+
+Small before every commit, medium before merging, heavy before a release.
+
+| command | what runs | needs | measured (Dec 24, 2026) |
+| --- | --- | --- | --- |
+| `scripts/test.sh small` | `cargo test`: 57 tests (29 unit, 24 mock mouse, 4 sysfs) | flatpak | 0.6 s once built |
+| `scripts/test.sh medium` | fmt --check, clippy `-D warnings`, desktop file / AppStream / udev rule checks, `scripts/qa.sh` (46 checks, mock mouse, private Xvfb) | + Xvfb, xdotool, ImageMagick | about 3 min (QA 167 s, cold clippy 17 s) |
+| `scripts/test.sh heavy` | `scripts/qa.sh --installed` (the same 46 checks on the installed Flatpak), then prints the by-hand real-mouse read-only run | + the app installed (`scripts/install.sh`), a person and a mouse for the last step | 168 s + the look by hand |
+| `scripts/test.sh all` | small, medium, heavy; stops at the first failure | | |
+
+No tier writes to a real mouse or the real desktop settings. A clean debug
+build takes about 23 s, a rebuild after an edit under 1 s, a release build
+about 29 s. The tests never sleep: the wait before rereading a busy reply is
+the transport's (`Transport::busy_wait`, 30 ms on hidraw, zero on the fake).
+
+`scripts/perf.sh` (about 45 s after the release build; mock mouse, private
+Xvfb) writes `docs/perf/latest.*`; `docs/perf/baseline.*` is the committed
+reference. Launch to window is about 270 ms. On a real mouse the first read
+is 7 reports at a fixed 80 ms each (`hidraw.rs`), 560 ms; shortening that
+wait needs checking on real hardware, reads and writes.
 
 ## Design notes
 
