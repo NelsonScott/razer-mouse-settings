@@ -341,6 +341,11 @@ impl Transport for FakeTransport {
         }
         Ok(self.next())
     }
+
+    /// The fake is never really busy: no wait between rereads.
+    fn busy_wait(&self) -> std::time::Duration {
+        std::time::Duration::ZERO
+    }
 }
 
 impl Connector for FakeMouse {

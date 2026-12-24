@@ -13,6 +13,12 @@ pub trait Transport: Send {
     /// Reads the reply to the last request again, without sending anything
     /// (after a busy answer).
     fn reread(&mut self) -> io::Result<Report>;
+    /// How long to wait before the first reread of a busy reply (the n-th
+    /// reread waits n times this). A real mouse needs the time; the fake
+    /// answers at once, which keeps the tests free of sleeps.
+    fn busy_wait(&self) -> Duration {
+        BUSY_WAIT
+    }
 }
 
 /// Which mouse a connection talks to.
@@ -173,7 +179,10 @@ impl Mouse {
         let mut tries = 0;
         while raw[0] == p::STATUS_BUSY && tries < BUSY_RETRIES {
             tries += 1;
-            std::thread::sleep(BUSY_WAIT * tries);
+            let wait = self.t.busy_wait() * tries;
+            if !wait.is_zero() {
+                std::thread::sleep(wait);
+            }
             raw = self.t.reread().map_err(MouseError::Io)?;
         }
         let reply = Reply { raw };
