@@ -20,8 +20,7 @@ driver, no daemon, no account.
 </div>
 
 > Not affiliated with or endorsed by Razer Inc. Razer and Basilisk are
-> trademarks of Razer Inc. Built with Claude as co-pilot (like most things
-> these days); I reviewed it, made sure the test suite is solid, and did
+> trademarks of Razer Inc. I made sure the test suite is solid and did
 > manual testing against my own Razer Basilisk V2.
 
 Features:
